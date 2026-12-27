@@ -57,10 +57,22 @@ html{scroll-padding-top:220px}
 @media(max-width:700px){header{display:grid;grid-template-columns:1fr auto;padding:0 15px 10px;gap:0}.brand{grid-column:1/-1;justify-content:center}nav{grid-column:1/-1;justify-content:space-between;gap:9px}nav a{font-size:12px}.language{padding:6px 9px}html{scroll-padding-top:215px}}
 @media(prefers-reduced-motion:reduce){.brand-rotor,.brand .brand-face img,.brand-stage::after{animation:none!important}.brand-rotor{transform:none!important}.brand-face.back,.brand-stage::after{display:none}}
 
+
+/* Golden starlight — a separate orbit around the original rotating emblem. */
+.brand-stars{position:absolute;inset:0;z-index:3;display:block;overflow:hidden;pointer-events:none}
+.brand-star{position:absolute;display:block;left:var(--x);top:var(--y);width:var(--s);height:var(--s);transform:translate(-50%,-50%);opacity:.9;filter:drop-shadow(0 0 4px #f5c36b) drop-shadow(0 0 8px #f0ae3b88);animation:star-flight var(--t) linear var(--d) infinite,star-shine 2.6s ease-in-out var(--tw) infinite}
+.brand-star::before{content:"";display:block;width:100%;height:100%;background:linear-gradient(140deg,#fff8dc 14%,#f7d88b 48%,#d9a24b 78%);clip-path:polygon(50% 0,60% 36%,100% 50%,60% 63%,50% 100%,40% 63%,0 50%,40% 36%)}
+.brand-star:nth-child(3n){animation-direction:reverse,alternate}
+.brand-star:nth-child(4n)::before{clip-path:polygon(50% 0,63% 34%,100% 38%,72% 61%,82% 100%,50% 77%,18% 100%,28% 61%,0 38%,37% 34%)}
+@keyframes star-flight{0%,100%{left:50%;top:8%}12.5%{left:81%;top:17%}25%{left:94%;top:50%}37.5%{left:81%;top:83%}50%{left:50%;top:92%}62.5%{left:19%;top:83%}75%{left:6%;top:50%}87.5%{left:19%;top:17%}}
+@keyframes star-shine{0%,100%{opacity:.36;transform:translate(-50%,-50%) scale(.7) rotate(0deg)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.2) rotate(30deg)}}
+@media(max-width:760px){.brand-star{width:calc(var(--s)*.8);height:calc(var(--s)*.8)}}
+@media(prefers-reduced-motion:reduce){.brand-star{animation:none!important;opacity:.78;transform:translate(-50%,-50%)}}
+
 </style>
 </head>
 <body>
-<header><a class="brand" href="#top" aria-label="İndex Prime Gayrimenkul"><span class="brand-stage"><span class="brand-rotor"><span class="brand-face front"><img src="assets/index-prime-logo.webp" alt="İndex Prime Gayrimenkul orijinal logosu" width="1536" height="1024"></span><span class="brand-face back" aria-hidden="true"><img src="assets/index-prime-logo.webp" alt="" width="1536" height="1024"></span></span></span></a>
+<header><a class="brand" href="#top" aria-label="İndex Prime Gayrimenkul"><span class="brand-stage"><span class="brand-rotor"><span class="brand-face front"><img src="assets/index-prime-logo.webp" alt="İndex Prime Gayrimenkul orijinal logosu" width="1536" height="1024"></span><span class="brand-face back" aria-hidden="true"><img src="assets/index-prime-logo.webp" alt="" width="1536" height="1024"></span></span><span class="brand-stars" aria-hidden="true"><span class="brand-star" style="--x:50%;--y:8%;--s:13px;--t:12s;--d:-0.00s;--tw:-0.00s"></span><span class="brand-star" style="--x:81%;--y:17%;--s:9px;--t:15s;--d:-1.27s;--tw:-0.43s"></span><span class="brand-star" style="--x:94%;--y:50%;--s:15px;--t:13s;--d:-2.54s;--tw:-0.86s"></span><span class="brand-star" style="--x:81%;--y:83%;--s:8px;--t:16s;--d:-3.81s;--tw:-1.29s"></span><span class="brand-star" style="--x:50%;--y:92%;--s:12px;--t:12s;--d:-5.08s;--tw:-1.72s"></span><span class="brand-star" style="--x:19%;--y:83%;--s:10px;--t:15s;--d:-6.35s;--tw:-2.15s"></span><span class="brand-star" style="--x:6%;--y:50%;--s:16px;--t:13s;--d:-7.62s;--tw:-2.58s"></span><span class="brand-star" style="--x:19%;--y:17%;--s:9px;--t:16s;--d:-8.89s;--tw:-3.01s"></span><span class="brand-star" style="--x:65%;--y:11%;--s:6px;--t:12s;--d:-10.16s;--tw:-3.44s"></span><span class="brand-star" style="--x:89%;--y:70%;--s:6px;--t:15s;--d:-11.43s;--tw:-3.87s"></span><span class="brand-star" style="--x:35%;--y:90%;--s:7px;--t:13s;--d:-12.70s;--tw:-4.30s"></span><span class="brand-star" style="--x:11%;--y:32%;--s:7px;--t:16s;--d:-13.97s;--tw:-4.73s"></span></span></span></a>
 <nav aria-label="Ana menü"><a href="#services" data-en="Services">Hizmetler</a><a href="#about" data-en="About us">Hakkımızda</a><a href="#contact" data-en="Contact">İletişim</a><button class="language" id="language" type="button" aria-label="Switch to English">TR / EN</button></nav></header>
 <main id="top">
 <section class="hero" aria-label="İndex Prime Gayrimenkul">
